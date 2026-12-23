@@ -23,7 +23,6 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
             Task {
-                await TelemetryReporter.shared.reportIfNeeded()
                 if env.session.isSignedIn {
                     await env.runSyncCycle()
                 }
